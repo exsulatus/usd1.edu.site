@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "UnicornSheepDog1 (USD1) — Community-Driven Solana Token",
   description:
     "USD1 is a community-driven Solana token built on transparency — public locks, disclosed reserves, and verifiable buybacks. Trade on Jupiter, verify on-chain.",
-  icons: [{ rel: "icon", url: "/icon.svg" }],
+  icons: [{ rel: "icon", url: "/images/usd1.base.jpg", type: "image/jpeg" }],
   openGraph: {
     title: "UnicornSheepDog1 (USD1)",
     description:
