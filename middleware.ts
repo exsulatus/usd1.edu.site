@@ -4,23 +4,13 @@ import type { NextRequest } from "next/server";
 /**
  * Temporary middleware: serves the /usd1 landing page for ALL routes.
  * Remove this file when the edu site is ready to launch.
+ *
+ * DISABLED: edu site (Learn, rivers, etc.) is now the primary experience.
+ * Visit /usd1 for the token landing page.
  */
 export function middleware(request: NextRequest) {
-  const { pathname } = request.nextUrl;
-
-  // Let /usd1 and static assets through unchanged
-  if (
-    pathname === "/usd1" ||
-    pathname.startsWith("/_next") ||
-    pathname.startsWith("/images") ||
-    pathname === "/icon.svg" ||
-    pathname === "/favicon.ico"
-  ) {
-    return NextResponse.next();
-  }
-
-  // Rewrite everything else to the landing page (URL stays clean)
-  return NextResponse.rewrite(new URL("/usd1", request.url));
+  // Let all routes through — edu site is primary
+  return NextResponse.next();
 }
 
 export const config = {

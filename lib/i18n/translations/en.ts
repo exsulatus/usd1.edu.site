@@ -63,7 +63,11 @@ const en = {
   "usd1.label_buyback_events": "Buyback Events",
   "usd1.label_usd1_removed": "USD1 Removed",
   "usd1.label_team_multisig": "Team Multisig",
+  "usd1.label_community_team_locks": "Community & Team Locks",
+  "usd1.label_multisig_holdings": "Multisig Holdings",
   "usd1.view_on_squads": "View on Squads",
+  "usd1.view_on_streamflow": "View on Streamflow",
+  "usd1.view_on_solscan": "View on Solscan",
 
   "usd1.lock_cta_headline": "Create your own public USD1 lock",
   "usd1.lock_cta_body": "Some community members choose to lock tokens publicly to support supply transparency. Locks are time-bound, visible on-chain, and once locked, tokens cannot be moved by anyone until the unlock time. Always make decisions that fit your own risk tolerance.",
@@ -102,6 +106,7 @@ const en = {
 
   "usd1.team_eyebrow": "Team",
   "usd1.team_headline": "The people building USD1",
+  "usd1.faq_headline": "Common questions",
   "usd1.team_cta_headline": "Ready to join us?",
   "usd1.team_cta_sub": "Follow the journey, share ideas, and build with the community.",
   "usd1.team_exs": "Focused on development, transparency infrastructure, and ongoing creative direction.",
