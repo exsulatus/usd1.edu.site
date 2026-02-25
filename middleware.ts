@@ -2,15 +2,21 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 /**
- * Temporary middleware: serves the /usd1 landing page for ALL routes.
- * Remove this file when the edu site is ready to launch.
- *
- * DISABLED: edu site (Learn, rivers, etc.) is now the primary experience.
- * Visit /usd1 for the token landing page.
+ * Only the USD1 landing page is publicly visible.
+ * All other routes redirect to /usd1 until the edu site is ready to launch.
  */
 export function middleware(request: NextRequest) {
-  // Let all routes through — edu site is primary
-  return NextResponse.next();
+  const { pathname } = request.nextUrl;
+
+  // Allow /usd1 and any path under it (e.g. /usd1/how-to-buy)
+  if (pathname === "/usd1" || pathname.startsWith("/usd1/")) {
+    return NextResponse.next();
+  }
+
+  // Redirect everything else to the landing page
+  const url = request.nextUrl.clone();
+  url.pathname = "/usd1";
+  return NextResponse.redirect(url);
 }
 
 export const config = {

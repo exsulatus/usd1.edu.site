@@ -93,7 +93,6 @@ const MEME_ANGLE = 360 / MEME_COUNT; // 40deg per item
 export default function Usd1Page() {
   const { t } = useI18n();
   const [copied, setCopied] = React.useState(false);
-  const [openFaqId, setOpenFaqId] = React.useState<string | null>(null);
 
   /* ─── Revolving meme carousel ─── */
   /* Track cumulative rotation so the ring always spins the same direction */
@@ -686,44 +685,6 @@ export default function Usd1Page() {
                 </div>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── FAQ ─── */}
-      <section id="usd1-faq" className="section u1Section u1FaqSection">
-        <div className="container">
-          <p className="u1SectionEyebrow">{t("footer.faq_title" as any)}</p>
-          <h2 className="u1SectionHeadline">{t("usd1.faq_headline")}</h2>
-
-          <div className="u1FaqList">
-            {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => {
-              const id = `u1-faq-${n}`;
-              const isOpen = openFaqId === id;
-              return (
-                <div key={id} className={`u1FaqItem${isOpen ? " u1FaqItemOpen" : ""}`}>
-                  <button
-                    type="button"
-                    className="u1FaqQuestion"
-                    aria-expanded={isOpen}
-                    aria-controls={`${id}-panel`}
-                    onClick={() => setOpenFaqId((cur) => (cur === id ? null : id))}
-                  >
-                    <span className="u1FaqQText">{t(`footer.faq_q${n}` as any)}</span>
-                    <span className="u1FaqChevronCircle">
-                      <svg className="u1FaqChevron" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                        <path d="M4.5 7l4.5 4 4.5-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    </span>
-                  </button>
-                  {isOpen ? (
-                    <div id={`${id}-panel`} className="u1FaqAnswer" role="region" aria-label={t(`footer.faq_q${n}` as any)}>
-                      {t(`footer.faq_a${n}` as any)}
-                    </div>
-                  ) : null}
-                </div>
-              );
-            })}
           </div>
         </div>
       </section>
@@ -2188,116 +2149,6 @@ export default function Usd1Page() {
           flex-wrap: wrap;
         }
 
-        /* ────────────────────────────────────────────
-           FAQ
-        ──────────────────────────────────────────── */
-        .u1FaqSection {
-          background: rgba(123, 108, 255, 0.07) !important;
-          position: relative;
-          overflow: hidden;
-        }
-        :global(html.dark) .u1FaqSection {
-          background: rgba(123, 108, 255, 0.10) !important;
-        }
-        .u1FaqList {
-          display: flex;
-          flex-direction: column;
-          border-radius: var(--radius-xl);
-          background: var(--surface);
-          border: 1px solid var(--border);
-          box-shadow: var(--shadowXs);
-          overflow: hidden;
-        }
-        .u1FaqItem {
-          border-bottom: 1px solid var(--border);
-        }
-        .u1FaqItem:last-child {
-          border-bottom: none;
-        }
-        .u1FaqQuestion {
-          width: 100%;
-          text-align: left;
-          display: flex;
-          align-items: center;
-          gap: 16px;
-          padding: 20px 24px;
-          background: none;
-          border: 0;
-          color: var(--text);
-          cursor: pointer;
-          font: inherit;
-          transition: background 140ms ease;
-        }
-        .u1FaqQuestion:hover {
-          background: rgba(255, 255, 255, 0.4);
-        }
-        :global(html.dark) .u1FaqQuestion:hover {
-          background: rgba(255, 255, 255, 0.04);
-        }
-        .u1FaqQuestion:focus-visible {
-          outline: none;
-          box-shadow: inset 0 0 0 2px var(--accentLavender);
-        }
-        .u1FaqQText {
-          flex: 1;
-          font-size: 16px;
-          font-weight: 700;
-          letter-spacing: -0.015em;
-          line-height: 1.35;
-        }
-        .u1FaqChevronCircle {
-          flex-shrink: 0;
-          width: 36px;
-          height: 36px;
-          border-radius: 50%;
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          transition: background 200ms ease, transform 200ms ease;
-        }
-        .u1FaqItem:nth-child(3n+1) .u1FaqChevronCircle {
-          background: rgba(33, 181, 143, 0.12);
-        }
-        .u1FaqItem:nth-child(3n+2) .u1FaqChevronCircle {
-          background: rgba(255, 122, 107, 0.12);
-        }
-        .u1FaqItem:nth-child(3n) .u1FaqChevronCircle {
-          background: rgba(123, 108, 255, 0.12);
-        }
-        :global(html.dark) .u1FaqItem:nth-child(3n+1) .u1FaqChevronCircle {
-          background: rgba(33, 181, 143, 0.18);
-        }
-        :global(html.dark) .u1FaqItem:nth-child(3n+2) .u1FaqChevronCircle {
-          background: rgba(255, 122, 107, 0.18);
-        }
-        :global(html.dark) .u1FaqItem:nth-child(3n) .u1FaqChevronCircle {
-          background: rgba(123, 108, 255, 0.18);
-        }
-        .u1FaqChevron {
-          width: 14px;
-          height: 14px;
-          display: block;
-          color: var(--muted2);
-          transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .u1FaqItemOpen .u1FaqChevron {
-          transform: rotate(180deg);
-        }
-        .u1FaqAnswer {
-          padding: 0 24px 20px 24px;
-          padding-left: calc(24px + 16px + 36px);
-          color: var(--muted);
-          font-size: 15px;
-          line-height: 1.7;
-          max-width: 65ch;
-        }
-        .u1FaqItemOpen .u1FaqQuestion {
-          background: rgba(255, 255, 255, 0.35);
-        }
-        :global(html.dark) .u1FaqItemOpen .u1FaqQuestion {
-          background: rgba(255, 255, 255, 0.06);
-        }
-
         /* Final CTA section */
         .u1FinalCTASection {
           padding-top: 48px;
@@ -2427,23 +2278,6 @@ export default function Usd1Page() {
           .u1LockCTABtn {
             width: 100%;
             justify-content: center;
-          }
-          .u1FaqQuestion {
-            padding: 16px 20px;
-            gap: 12px;
-          }
-          .u1FaqQText {
-            font-size: 15px;
-          }
-          .u1FaqChevronCircle {
-            width: 32px;
-            height: 32px;
-          }
-          .u1FaqAnswer {
-            padding: 0 20px 16px 20px;
-            padding-left: 20px;
-            font-size: 14px;
-            line-height: 1.65;
           }
           .u1FinalCTASection {
             padding-top: 36px;
